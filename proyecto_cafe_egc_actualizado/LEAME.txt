@@ -1,0 +1,80 @@
+﻿LA BONANZA CAFETERA Y LA "ENFERMEDAD HOLANDESA" EN COLOMBIA
+Modelo de equilibrio general computable (EGC) - Microeconomia II, UNAL, 2026-II
+Adaptacion del kit de la semana 13.
+
+Pregunta: ¿la subida del precio internacional del cafe produjo "enfermedad holandesa"
+en el resto de transables?
+
+
+ORDEN DE EJECUCION
+==================
+
+Abra esta carpeta en Positron (o VS Code) y corra, EN ESTE ORDEN, los scripts de la
+carpeta semana13_egc/ :
+
+  BASTA CON CORRER LOS PASOS 1, 2 Y 3. Todos los datos que necesitan ya vienen incluidos
+  en datos/ (ver "DATOS INCLUIDOS" abajo). Con ellos se obtienen exactamente las cifras
+  del trabajo. No hace falta correr el paso 0 ni tener internet.
+
+  0. 00_descargar_datos_cafe.py   (OPCIONAL, solo para actualizar los datos)
+       Descarga de internet y resume por año:
+         - precio externo del cafe y exportaciones (Federacion Nacional de Cafeteros)
+         - TRM (Superintendencia Financiera, datos.gov.co)
+         - precios del Brent, el carbon y el oro (Banco Mundial)
+         - IPC de Colombia (DANE) y de EE. UU. (BLS)
+       Produce: datos/cafe/series_cafe.csv, precios_mineros.csv, tasa_cambio_real.csv
+       Si un archivo ya existe NO lo reemplaza: pregunta antes y solo lo sobrescribe si
+       usted escribe "si". Ojo: las cifras de la FNC son preliminares y cambian cada mes;
+       si las actualiza, los resultados ya no seran iguales a los del trabajo.
+
+  1. 01_mcs_dane_cafe.py
+       (Es la version adaptada del 01_mcs_dane.py del kit de la semana 13. Unico cambio:
+       el cafe sale del agro (003) y de la industria (029) y forma un sector propio, asi
+       que la MCS pasa de 4 a 5 sectores.)
+       Lee la Matriz de Contabilidad Social del DANE (2015 y 2021) y la agrega a 5 sectores:
+       AGRO, CAFE (codigos 003 + 029), MIN, IND, SERV.
+       Produce: datos/mcs_agregada_cafe_2015.csv y datos/mcs_agregada_cafe_2021.csv
+
+  2. 02_modelo_egc_cafe.py
+       Calibra el modelo con la MCS 2021 y sube el precio mundial del cafe
+       (+82,9%: precio externo FNC 2023 -> 2025).
+       Escenarios: A (oferta de cafe flexible), B (oferta fija), C (calibrado con el DANE)
+       y D (cafe + caida del petroleo y del carbon).
+       Explica por que C se calibra con el PIB del DANE (+10,4 pp) y no con las
+       exportaciones, y como prueba de robustez lo calibra tambien con las
+       exportaciones (C'). Ambos datos se miden igual: crecimiento del cafe MENOS el de
+       toda la economia (+4,2%). Exportaciones: 24,2% absoluto = +20,0 pp relativo.
+       NUEVO: escenario E (seccion 9b) = D + entrada de capitales. Sube el ahorro externo
+       hasta que la tasa de cambio real del modelo cae lo mismo que el ITCR_IPC(T) del
+       Banco de la Republica 2023-2025 (-13,1%). Hace falta +172 billones de pesos de 2021
+       (16,4% del PIB del año base).
+       Produce: datos/resultado_modelo_cafe*.csv, resumen_modelo_cafe*.csv
+                (incluye resultado_modelo_cafe_capitales.csv y resumen_modelo_cafe_capitales.csv),
+                sintomas_enfermedad_holandesa.csv, descomposicion_modelo_cafe.csv,
+                sensibilidad_modelo_cafe.csv, choques_cafe_mineria.csv,
+                calibracion_theta_cafe.csv
+
+
+
+REQUISITOS
+==========
+
+Python 3.10 o superior con: pandas, numpy, scipy, openpyxl, matplotlib
+(Anaconda ya los trae; si no: pip install pandas numpy scipy openpyxl matplotlib)
+Los scripts encuentran solos la carpeta datos/: no hay que cambiar rutas.
+
+
+DATOS INCLUIDOS
+===============
+
+datos/dane_mcs2015/, datos/dane_mcs2021/  Matrices de contabilidad social (DANE)
+datos/dane_pib/                           PIB trimestral por actividad, series
+                                          encadenadas, hasta el III trimestre de 2026 (DANE)
+datos/cafe/series_cafe.csv,               Cafe (FNC), TRM, precios mineros (Banco Mundial)
+  precios_mineros.csv, tasa_cambio_real.csv y tasa de cambio real bilateral (los produce el paso 0)
+datos/cafe/itcr_banrep.xlsx               Indice de la tasa de cambio real, ITCR
+                                          (Banco de la Republica, SUAMECA)
+datos/cafe/tcr_bis_paises.csv             Tasa de cambio real efectiva de 5 paises (BIS)
+datos/cafe/FUENTES.md                     Fuente, enlace y calculo de cada serie
+
+Advertencia: 2026 esta incompleto (precios hasta noviembre, exportaciones hasta octubre).
